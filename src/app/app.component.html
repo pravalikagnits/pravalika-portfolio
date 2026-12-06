@@ -1,0 +1,118 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Back to top">PC<span>.</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="profile-card" aria-labelledby="profile-name">
+    <div class="cover" aria-hidden="true">
+      <span>ANGULAR · JAVA · SQL</span>
+    </div>
+    <div class="profile-content">
+      <div class="portrait-wrap">
+        <img class="portrait" src="profile.png" width="1103" height="1426"
+             alt="Pravalika Chada" fetchpriority="high">
+      </div>
+      <div class="profile-copy">
+        <div class="name-row">
+          <div>
+            <h1 id="profile-name">Pravalika Chada</h1>
+          </div>
+        </div>
+        <p class="headline">{{ profile.title }} <span>·</span> {{ profile.location }}</p>
+        <p class="intro">{{ profile.intro }}</p>
+        <div class="actions">
+          <a class="btn primary" [href]="'mailto:' + profile.email">Email me <span>↗</span></a>
+          <a class="btn" [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dashboard">
+    <section class="panel skills-panel">
+      <div class="section-heading">
+        <h2>Core skills</h2>
+      </div>
+      <div class="skills">
+        @for (g of skills; track g.group) {
+          <div class="skill-group">
+            <h3>{{ g.group }}</h3>
+            <ul>
+              @for (s of g.items; track s) { <li>{{ s }}</li> }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section id="experience" class="panel experience-panel">
+      <div class="section-heading">
+        <h2>Experience</h2>
+      </div>
+      <ol class="timeline">
+        @for (job of jobs; track job.company; let i = $index) {
+          <li [class.expanded]="openJob() === i">
+            <button type="button" class="job-head" [attr.aria-expanded]="openJob() === i"
+                    [attr.aria-controls]="'job-' + i" (click)="toggle(i)">
+              <span class="period">{{ job.period }}</span>
+              <span class="job-title">{{ job.role }} <b>{{ job.company }}</b></span>
+              <span class="place">{{ job.place }}</span>
+              <span class="toggle" aria-hidden="true">{{ openJob() === i ? '−' : '+' }}</span>
+            </button>
+            @if (openJob() === i) {
+              <ul class="points" [id]="'job-' + i">
+                @for (pt of job.points; track pt) { <li>{{ pt }}</li> }
+              </ul>
+            }
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section id="projects" class="panel projects-panel">
+      <div class="section-heading">
+        <h2>Projects</h2>
+      </div>
+      <div class="projects">
+        @for (p of projects; track p.name; let i = $index) {
+          <article>
+            <div>
+              <h3>{{ p.name }}</h3>
+              <p class="stack">{{ p.stack }}@if (p.period) { · {{ p.period }}}</p>
+              <p>{{ p.summary }}</p>
+              @if (p.link) { <a [href]="p.link" target="_blank" rel="noopener">View project <span>↗</span></a> }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="panel education-panel">
+      <div class="section-heading">
+        <h2>Education</h2>
+      </div>
+      @for (e of education; track e.title) {
+        <p class="edu"><strong>{{ e.title }}</strong><span>{{ e.place }} · {{ e.period }}</span>
+          @if (e.note) { <em>{{ e.note }}</em> }</p>
+      }
+    </section>
+
+    <section class="panel certifications-panel">
+      <div class="section-heading">
+        <h2>Certifications</h2>
+      </div>
+      <ul class="certs">
+        @for (c of certifications; track c) { <li><span>↗</span>{{ c }}</li> }
+      </ul>
+    </section>
+  </div>
+
+</main>
+
+<footer><span>© {{ year }} {{ profile.name }}</span><a href="#">Back to top ↑</a></footer>
