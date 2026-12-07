@@ -9,6 +9,9 @@ npm start          # http://localhost:4200
 npm run build      # output in dist/pravalika-portfolio/browser
 ```
 
+## Deployment
+The `main` branch automatically builds and deploys to [GitHub Pages](https://pravalikagnits.github.io/pravalika-portfolio/).
+
 ## Edit content
 All text lives in `src/app/portfolio.data.ts`. Replace the photo at `public/profile.png`.
 
